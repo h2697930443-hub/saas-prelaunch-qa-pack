@@ -9,7 +9,7 @@
 ## Release Recommendation
 
 - **Buggy Build (`bug_mode=True`):** **NO-GO** — 2 critical revenue/billing defects (`BUG-01`, `BUG-02`) + 1 missing security header baseline (`BUG-03`).
-- **Fixed Build (`bug_mode=False`):** **GO** — `8/8` automated checks passing.
+- **Fixed Build (`bug_mode=False`):** **GO** — `7/7` baseline checks passing (`TC-01`–`TC-07`), plus `1` fault-injection negative control (`TC-08`) verifying defect detection.
 
 ## Test Case Execution Matrix
 
@@ -29,7 +29,7 @@
 ### `BUG-01` [Critical] Checkout ignores coupon discount shown in cart drawer
 - **Repro:** `POST /api/checkout/quote` with `{"qty": 2, "unit_price": 12.5, "coupon": "LAUNCH20"}`
 - **Expected:** `drawer_total == 20.0` and `checkout_total == 20.0`
-- **Actual (`bug_mode=True`):** `drawer_total == 20.0`, `checkout_total == 25.0` (customer overcharged `$5.00`)
+- **Actual (`bug_mode=True`):** `drawer_total == 20.0`, `checkout_total == 25.0` (the checkout quote was `$5.00` higher than the drawer total; no real payment is processed in this synthetic demo)
 - **Fix:** Compute checkout total from the same server-side pricing function used for the drawer quote.
 
 ### `BUG-02` [Critical] Duplicate retry creates two orders for one idempotency key

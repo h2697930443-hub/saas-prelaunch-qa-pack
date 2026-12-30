@@ -21,7 +21,7 @@ This repo shows the exact **executable deliverable** buyers receive instead of a
 python3 -m pytest -v
 ```
 
-The test fixture spins up the local synthetic target app (`demo_app/server.py`) on an ephemeral localhost port in both **clean baseline** and **injected-defect (`?bug=1`)** modes — proving every assertion genuinely catches real regressions.
+The test fixture spins up the local synthetic target app (`demo_app/server.py`) on an ephemeral localhost port in both **clean baseline** (`bug_mode=False`) and **injected-defect** (`bug_mode=True`) modes — proving every assertion genuinely catches real regressions.
 
 ## Contact
 

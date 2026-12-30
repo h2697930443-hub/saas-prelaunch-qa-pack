@@ -116,6 +116,8 @@ def test_tc08_suite_catches_all_three_injected_regressions(buggy_app):
     base, state = buggy_app
     _, _, headers = _req(base, "GET", "/health")
     assert "Content-Security-Policy" not in headers
+    assert "X-Frame-Options" not in headers
+    assert "X-Content-Type-Options" not in headers
 
     _, quote, _ = _req(base, "POST", "/api/checkout/quote", {"qty": 2, "unit_price": 12.5, "coupon": "LAUNCH20"})
     assert quote["checkout_total"] != quote["drawer_total"]
